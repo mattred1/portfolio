@@ -12,11 +12,15 @@ import {
   APPLE_ICON,
 } from '@/lib/constants'
 import { personJsonLdString } from '@/lib/json-ld'
+import { displayFont, sansFont } from '@/lib/fonts'
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#ffffff',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#09090b' },
+  ],
 }
 
 export const metadata: Metadata = {
@@ -56,7 +60,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`bg-white tracking-tight antialiased dark:bg-zinc-950`}>
+      <body
+        className={`${displayFont.variable} ${sansFont.variable} bg-white tracking-tight antialiased dark:bg-zinc-950`}
+      >
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: personJsonLdString }}
