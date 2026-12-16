@@ -5,6 +5,7 @@ import {
   Children,
   cloneElement,
   HTMLAttributes,
+  MouseEvent,
   ReactElement,
   useEffect,
   useState,
@@ -18,7 +19,10 @@ type AnimatedBackgroundChild = ReactElement<
 export type AnimatedBackgroundProps = {
   children: AnimatedBackgroundChild[] | AnimatedBackgroundChild
   defaultValue?: string
-  onValueChange?: (newActiveId: string | null) => void
+  onValueChange?: (
+    newActiveId: string | null,
+    event?: MouseEvent<HTMLElement>,
+  ) => void
   className?: string
   transition?: Transition
   enableHover?: boolean
@@ -35,12 +39,12 @@ export function AnimatedBackground({
   const [activeId, setActiveId] = useState<string | null>(null)
   const uniqueId = useId()
 
-  const handleSetActiveId = (id: string | null) => {
+  const handleSetActiveId = (
+    id: string | null,
+    event?: MouseEvent<HTMLElement>,
+  ) => {
     setActiveId(id)
-
-    if (onValueChange) {
-      onValueChange(id)
-    }
+    onValueChange?.(id, event)
   }
 
   useEffect(() => {
@@ -58,7 +62,10 @@ export function AnimatedBackground({
           onMouseLeave: () => handleSetActiveId(null),
         }
       : {
-          onClick: () => handleSetActiveId(id),
+          onClick: (event: MouseEvent<HTMLElement>) => {
+            child.props.onClick?.(event)
+            handleSetActiveId(id, event)
+          },
         }
 
     return cloneElement(
