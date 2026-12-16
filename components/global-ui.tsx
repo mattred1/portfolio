@@ -69,7 +69,6 @@ export function GlobalUI() {
       <button
         ref={triggerRef}
         type="button"
-        aria-label="Open command menu"
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-keyshortcuts="Meta+K Control+K"
@@ -79,6 +78,7 @@ export function GlobalUI() {
         className="fixed top-4 right-4 z-40 inline-flex h-9 items-center gap-2 rounded-xl bg-white/80 px-2.5 text-zinc-600 ring-1 ring-zinc-200/50 backdrop-blur-sm transition-colors hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:bg-zinc-900/80 dark:text-zinc-400 dark:ring-zinc-800/50 dark:hover:text-zinc-50 dark:focus-visible:outline-zinc-50"
       >
         <CommandIcon className="h-4 w-4" aria-hidden />
+        <span className="sr-only">Open command menu</span>
         <kbd className="hidden font-sans text-xs sm:inline">
           {isMac ? '⌘K' : 'Ctrl K'}
         </kbd>
