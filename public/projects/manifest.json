@@ -1,0 +1,44 @@
+{
+  "candy": {
+    "width": 1289,
+    "height": 859,
+    "widths": [480, 800, 1200],
+    "fallback": { "file": "candy-800.jpg", "width": 800 },
+    "blurDataURL": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAADQAQCdASoQAAsAA4BaJQBOgCHfvLvigAD+82sChbwpWFxVK272WQoA"
+  },
+  "excuse": {
+    "width": 983,
+    "height": 655,
+    "widths": [480, 800, 983],
+    "fallback": { "file": "excuse-800.jpg", "width": 800 },
+    "blurDataURL": "data:image/webp;base64,UklGRioAAABXRUJQVlA4IB4AAAAwAQCdASoQAAsAA4BaJaQAA3AA/vTh2/azJukAAAA="
+  },
+  "scorekeeper": {
+    "width": 1492,
+    "height": 808,
+    "widths": [480, 800, 1200],
+    "fallback": { "file": "scorekeeper-800.jpg", "width": 800 },
+    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoQAAkAA4BaJQBYheACucsEi5wA/vfxkSZTCNthwKGW3axlf3YPq0XSccXDMWExvbeaLp4n3ttAAA=="
+  },
+  "spain": {
+    "width": 1275,
+    "height": 850,
+    "widths": [480, 800, 1200],
+    "fallback": { "file": "spain-800.jpg", "width": 800 },
+    "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACwAQCdASoQAAsAA4BaJZACdADc5U9gAPlrWn/nv4C8dxCr4WAPUzodPhha5J27c1a2LzUsAAA="
+  },
+  "todo": {
+    "width": 1074,
+    "height": 716,
+    "widths": [480, 800, 1074],
+    "fallback": { "file": "todo-800.jpg", "width": 800 },
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoQAAsAA4BaJbACdAEPdZdNEC2PwAD+0eHGFjkHrq4XqabPZDVz2JmAFexEGKj9lSZFvSazOJeITBJi+JAbkLdz9kNdcKWvkUnLZr58tBuZpmAA"
+  },
+  "wedding": {
+    "width": 1272,
+    "height": 848,
+    "widths": [480, 800, 1200],
+    "fallback": { "file": "wedding-800.jpg", "width": 800 },
+    "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACQAgCdASoQAAsAA4BaJaACdEf/i18MpQ2Xx1wuAAD+7ld8YNLaAnkyBrNFwzg8dsxayBfEvsUWAAnP25SR/oQ30Jc1LjnJ9RDsdydjT0h9C72OsYSpYXqBSUhH/e8AmDiWEsIAAAA="
+  }
+}
