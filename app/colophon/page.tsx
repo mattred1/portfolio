@@ -35,7 +35,9 @@ function DependencyGroup({
         {items.map((d) => (
           <li key={d.name} className="flex justify-between gap-4 py-0.5">
             <span className="break-all">{d.name}</span>
-            <span className="text-zinc-500 tabular-nums">{d.version}</span>
+            <span className="text-zinc-600 tabular-nums dark:text-zinc-400">
+              {d.version}
+            </span>
           </li>
         ))}
       </ul>
@@ -63,7 +65,7 @@ export default function Colophon() {
             <SpecRow key={entry.term} term={entry.term}>
               {entry.label}{' '}
               <span className="tabular-nums">{entry.version}</span>
-              <span className="block text-sm text-zinc-500">
+              <span className="block text-sm text-zinc-600 dark:text-zinc-400">
                 {entry.role}
                 {entry.dev ? ', development dependency' : ''}
               </span>

@@ -11,7 +11,7 @@ export function Placeholder({
     <span
       data-placeholder
       className={cn(
-        'text-zinc-500 italic underline decoration-zinc-300 decoration-dashed underline-offset-4 dark:decoration-zinc-600',
+        'text-zinc-600 italic underline decoration-zinc-300 decoration-dashed underline-offset-4 dark:text-zinc-400 dark:decoration-zinc-600',
         className,
       )}
     >

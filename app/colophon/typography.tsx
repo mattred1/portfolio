@@ -35,7 +35,7 @@ function Specimen({
       </div>
       <div className="min-w-0">
         <p className="font-semibold text-black dark:text-white">{name}</p>
-        <p className="text-sm text-zinc-500">{role}</p>
+        <p className="text-sm text-zinc-600 dark:text-zinc-400">{role}</p>
         <div className="mt-3 text-zinc-600 dark:text-zinc-400">{children}</div>
       </div>
     </div>
@@ -57,7 +57,10 @@ export function TypeSpecimen() {
           <ul className="space-y-1">
             {WEIGHTS.map((w) => (
               <li key={w.label} className={w.className}>
-                {ALPHABET} <span className="text-zinc-500">{w.label}</span>
+                {ALPHABET}{' '}
+                <span className="text-zinc-600 dark:text-zinc-400">
+                  {w.label}
+                </span>
               </li>
             ))}
           </ul>

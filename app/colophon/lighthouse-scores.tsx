@@ -43,7 +43,9 @@ export function LighthouseScores() {
               key={key}
               className="rounded-md bg-zinc-100 px-4 py-3 dark:bg-zinc-800"
             >
-              <dt className="text-sm text-zinc-500">{label}</dt>
+              <dt className="text-sm text-zinc-600 dark:text-zinc-400">
+                {label}
+              </dt>
               <dd className="mt-1 flex items-center gap-2 text-2xl font-semibold text-black tabular-nums dark:text-white">
                 {r && (
                   <span
@@ -66,13 +68,13 @@ export function LighthouseScores() {
       </dl>
       {measured ? (
         (measuredAt || url) && (
-          <p className="mt-3 text-sm text-zinc-500">
+          <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
             {measuredAt && <>Measured {measuredAt}. </>}
             {url && <>Page: {url}</>}
           </p>
         )
       ) : (
-        <p className="mt-3 text-sm text-zinc-500">
+        <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
           Not measured yet. Scores come from app/colophon/lighthouse.json.
         </p>
       )}

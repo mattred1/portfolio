@@ -67,7 +67,7 @@ export function Swatches() {
     <div>
       <div
         aria-hidden
-        className="pb-2 text-sm text-zinc-500 sm:grid sm:grid-cols-[8.5rem_1fr] sm:gap-4"
+        className="pb-2 text-sm text-zinc-600 sm:grid sm:grid-cols-[8.5rem_1fr] sm:gap-4 dark:text-zinc-400"
       >
         <div className="grid grid-cols-2 gap-x-8 sm:col-start-2">
           <span>Light</span>
@@ -80,7 +80,9 @@ export function Swatches() {
             key={role.name}
             className="border-t border-zinc-100 py-3 last:border-b sm:grid sm:grid-cols-[8.5rem_1fr] sm:gap-4 dark:border-zinc-800"
           >
-            <dt className="text-sm text-zinc-500 sm:pt-1">{role.name}</dt>
+            <dt className="text-sm text-zinc-600 sm:pt-1 dark:text-zinc-400">
+              {role.name}
+            </dt>
             <dd className="mt-2 grid grid-cols-2 gap-x-8 text-zinc-600 sm:mt-0 dark:text-zinc-400">
               <Chip mode="Light" {...role.light} />
               <Chip mode="Dark" {...role.dark} />
