@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import { Header } from './header'
 import { Footer } from './footer'
-import { ThemeProvider } from 'next-themes'
+import { Providers } from './providers'
+import { GlobalUI } from '@/components/global-ui'
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -28,12 +29,8 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`bg-white tracking-tight antialiased dark:bg-zinc-950`}>
-        <ThemeProvider
-          enableSystem={true}
-          attribute="class"
-          storageKey="theme"
-          defaultTheme="system"
-        >
+        <Providers>
+          <GlobalUI />
           <div className="flex min-h-screen flex-col">
             <div className="relative mx-auto w-full max-w-3xl flex-1 px-4 pt-20">
               <Header />
@@ -41,7 +38,7 @@ export default function RootLayout({
               <Footer />
             </div>
           </div>
-        </ThemeProvider>
+        </Providers>
       </body>
     </html>
   )

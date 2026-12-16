@@ -1,3 +1,5 @@
+import { dirname } from 'path'
+import { fileURLToPath } from 'url'
 import createMDX from '@next/mdx'
 
 /** @type {import('next').NextConfig} */
@@ -8,6 +10,8 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  // Pin the workspace root to this project (a stray lockfile in a parent dir confuses detection)
+  outputFileTracingRoot: dirname(fileURLToPath(import.meta.url)),
   reactStrictMode: true,
   pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'md', 'mdx'],
 }
