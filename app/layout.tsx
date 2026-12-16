@@ -4,6 +4,7 @@ import { Header } from './header'
 import { Footer } from './footer'
 import { Providers } from './providers'
 import { GlobalUI } from '@/components/global-ui'
+import { displayFont, sansFont } from '@/lib/fonts'
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -28,7 +29,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`bg-white tracking-tight antialiased dark:bg-zinc-950`}>
+      <body
+        className={`${displayFont.variable} ${sansFont.variable} bg-white tracking-tight antialiased dark:bg-zinc-950`}
+      >
         <Providers>
           <GlobalUI />
           <div className="flex min-h-screen flex-col">
