@@ -10,6 +10,9 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     h1: (props: ComponentPropsWithoutRef<'h1'>) => <h3 {...props} />,
     h2: (props: ComponentPropsWithoutRef<'h2'>) => <h3 {...props} />,
     h3: (props: ComponentPropsWithoutRef<'h3'>) => <h4 {...props} />,
+    h4: (props: ComponentPropsWithoutRef<'h4'>) => <h5 {...props} />,
+    h5: (props: ComponentPropsWithoutRef<'h5'>) => <h6 {...props} />,
+    h6: (props: ComponentPropsWithoutRef<'h6'>) => <h6 {...props} />,
     ...components,
     Cover: ({
       src,
@@ -39,13 +42,27 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
         </figure>
       )
     },
-    code: ({ children, ...props }: ComponentPropsWithoutRef<'code'>) => {
-      // Only highlight plain string content; anything else renders as-is.
-      if (typeof children !== 'string') {
-        return <code {...props}>{children}</code>
+    code: ({
+      children,
+      className,
+      ...props
+    }: ComponentPropsWithoutRef<'code'>) => {
+      // Only fenced blocks (which carry a language- class) are highlighted;
+      // inline code stays plain so it keeps normal prose contrast.
+      if (typeof children !== 'string' || !className?.includes('language-')) {
+        return (
+          <code className={className} {...props}>
+            {children}
+          </code>
+        )
       }
-      const codeHTML = highlight(children)
-      return <code dangerouslySetInnerHTML={{ __html: codeHTML }} {...props} />
+      return (
+        <code
+          className={className}
+          dangerouslySetInnerHTML={{ __html: highlight(children) }}
+          {...props}
+        />
+      )
     },
   }
 }

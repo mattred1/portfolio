@@ -57,14 +57,21 @@ export default async function PostPage({ params }: Props) {
       </Link>
       {/* The site header already holds the page's h1, so the post title is an
           h2 and the post body's own headings start at h3. */}
-      <h2 className="font-display mt-4 text-2xl font-medium">{post.title}</h2>
-      <p className="mb-8 text-sm text-zinc-500 dark:text-zinc-400">
-        <time dateTime={post.date}>{formatDate(post.date)}</time>
-        {' · '}
-        {post.readingMinutes} min read
-      </p>
-      <article className="prose prose-zinc dark:prose-invert">
-        <Content />
+      <article>
+        <header>
+          <h2 className="font-display mt-4 text-2xl font-medium">
+            {post.title}
+          </h2>
+          <p className="mb-8 text-sm text-zinc-500 dark:text-zinc-400">
+            <time dateTime={post.date}>{formatDate(post.date)}</time>
+            {' · '}
+            {post.readingMinutes} min read
+          </p>
+        </header>
+        {/* Lighter comment colour keeps contrast >= 4.5:1 on the dark pre */}
+        <div className="prose prose-zinc dark:prose-invert [--sh-comment:#9aa5ce]">
+          <Content />
+        </div>
       </article>
     </main>
   )

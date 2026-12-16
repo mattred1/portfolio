@@ -1,8 +1,7 @@
+import { WEBSITE_URL } from '@/lib/constants'
 import { getPosts } from '../writing/posts'
 
 export const dynamic = 'force-static'
-
-const SITE = 'https://matthewredinger.com'
 
 function escapeXml(value: string): string {
   return value
@@ -18,7 +17,7 @@ export async function GET() {
 
   const items = posts
     .map((post) => {
-      const link = `${SITE}/writing/${post.slug}`
+      const link = `${WEBSITE_URL}/writing/${post.slug}`
       return `    <item>
       <title>${escapeXml(post.title)}</title>
       <link>${escapeXml(link)}</link>
@@ -33,9 +32,9 @@ export async function GET() {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Matt Redinger</title>
-    <link>${SITE}/writing</link>
+    <link>${WEBSITE_URL}/writing</link>
     <description>Writing by Matt Redinger.</description>
-    <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="${WEBSITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
 ${items}
   </channel>
 </rss>
