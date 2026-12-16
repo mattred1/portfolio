@@ -8,15 +8,15 @@ type Scheme = 'light' | 'dark'
 const KNOWN_VIOLATIONS: Record<Scheme, Record<string, string>> = {
   light: {
     // TODO(Wave 1 item C, projects): project thumbnails (img inside the dialog
-    // trigger) have no alt text. Remove once projects supply real alt text.
+    // trigger) have no alt text. Remove once #9 (item C) is merged.
     'image-alt': 'project thumbnails lack alt text',
   },
   dark: {
-    // TODO(Wave 1 item C, projects): same as light. Remove once fixed.
+    // TODO(Wave 1 item C, projects): same as light. Remove once #9 is merged.
     'image-alt': 'project thumbnails lack alt text',
     // TODO(Wave 1 item A typography tokens / Wave 2 N1 accessibility pass):
     // dark theme only: "div > h2" and ".text-xs.text-zinc-500" (footer
-    // copyright) are below 4.5:1. Remove once the new color tokens land.
+    // copyright) are below 4.5:1. Remove once #2, #8 and #9 are merged.
     'color-contrast': 'dark theme text contrast',
   },
 }

@@ -37,10 +37,15 @@ test('theme control toggles the dark class on <html>', async ({ page }) => {
 
 async function openFirstDialog(page: Page) {
   await page.goto('/')
-  const trigger = page
-    .locator('[aria-haspopup="dialog"]')
-    .filter({ visible: true })
-    .first()
+  // Prefer the project screenshot trigger by name (item C); fall back to the
+  // original morphing-dialog trigger. Not a .or(): the command menu button
+  // also has aria-haspopup="dialog" and may come first in the DOM.
+  const named = page.getByRole('button', { name: /enlarge screenshot/i })
+  const trigger = (
+    (await named.count()) > 0
+      ? named
+      : page.locator('[aria-haspopup="dialog"]').filter({ visible: true })
+  ).first()
   await trigger.scrollIntoViewIfNeeded()
   await trigger.click()
   const dialog = page.getByRole('dialog')
