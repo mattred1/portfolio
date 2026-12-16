@@ -28,6 +28,8 @@ export function Magnetic({
   const [isHovered, setIsHovered] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
+  const [enabled, setEnabled] = useState(false)
+
   const x = useMotionValue(0)
   const y = useMotionValue(0)
 
@@ -35,6 +37,24 @@ export function Magnetic({
   const springY = useSpring(y, springOptions)
 
   useEffect(() => {
+    const mq = window.matchMedia(
+      '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
+    )
+    const update = () => setEnabled(mq.matches)
+    update()
+    mq.addEventListener('change', update)
+    return () => mq.removeEventListener('change', update)
+  }, [])
+
+  useEffect(() => {
+    if (!enabled) {
+      x.set(0)
+      y.set(0)
+      springX.jump(0)
+      springY.jump(0)
+      return
+    }
+
     const calculateDistance = (e: MouseEvent) => {
       if (ref.current) {
         const rect = ref.current.getBoundingClientRect()
@@ -61,7 +81,7 @@ export function Magnetic({
     return () => {
       document.removeEventListener('mousemove', calculateDistance)
     }
-  }, [ref, isHovered, intensity, range])
+  }, [enabled, isHovered, intensity, range, x, y, springX, springY])
 
   useEffect(() => {
     if (actionArea === 'parent' && ref.current?.parentElement) {

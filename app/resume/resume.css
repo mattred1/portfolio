@@ -1,0 +1,59 @@
+/* Print rules, scoped to the resume page (route CSS can outlive navigation). */
+@page resume {
+  margin: 0.6in;
+}
+
+@media print {
+  html:has(#resume),
+  body:has(#resume) {
+    background: #fff !important;
+  }
+
+  /* Hide everything except #resume, its descendants, and its ancestors. */
+  body:has(#resume) :not(:has(#resume)):not(#resume):not(#resume *) {
+    display: none !important;
+  }
+
+  /* Flatten the layout wrappers around #resume so it starts at the page top. */
+  body:has(#resume) :has(#resume) {
+    display: block !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  #resume,
+  #resume * {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    background: transparent !important;
+    color: #000 !important;
+    text-decoration: none !important;
+  }
+
+  #resume {
+    page: resume;
+    font-size: 10.5pt;
+    line-height: 1.4;
+  }
+
+  #resume .resume-secondary,
+  #resume .resume-secondary * {
+    color: #444 !important;
+  }
+
+  #resume h3,
+  #resume h4 {
+    break-after: avoid;
+  }
+
+  #resume li,
+  #resume .resume-contact {
+    break-inside: avoid;
+  }
+}

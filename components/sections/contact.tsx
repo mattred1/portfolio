@@ -1,5 +1,6 @@
 import { EMAIL, RESUME, SOCIAL_LINKS } from '@/data/contact'
 import { AnimatedSection } from './animated'
+import { CopyEmailButton } from './copy-email-button'
 import { MagneticSocialLink } from './magnetic-social-link'
 
 export function Contact() {
@@ -14,12 +15,15 @@ export function Contact() {
         <a className="underline dark:text-zinc-300" href={`mailto:${EMAIL}`}>
           {EMAIL}
         </a>
+        <CopyEmailButton email={EMAIL} />
       </p>
       <div className="flex flex-wrap items-center justify-start gap-3">
         {SOCIAL_LINKS.map((link) => (
-          <MagneticSocialLink key={link.label} link={link.link}>
-            {link.label}
-          </MagneticSocialLink>
+          <MagneticSocialLink
+            key={link.label}
+            label={link.label}
+            link={link.link}
+          />
         ))}
       </div>
     </AnimatedSection>

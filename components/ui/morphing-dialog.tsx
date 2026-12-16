@@ -19,13 +19,19 @@ import {
 import { createPortal } from 'react-dom'
 import { cn } from '@/lib/utils'
 import { XIcon } from 'lucide-react'
-import useClickOutside from '@/hooks/useClickOutside'
 
 export type MorphingDialogContextType = {
   isOpen: boolean
   setIsOpen: React.Dispatch<React.SetStateAction<boolean>>
   uniqueId: string
-  triggerRef: React.RefObject<HTMLDivElement>
+  contentId: string
+  titleId: string
+  descriptionId: string
+  hasTitle: boolean
+  hasDescription: boolean
+  setHasTitle: (value: boolean) => void
+  setHasDescription: (value: boolean) => void
+  triggerRef: React.RefObject<HTMLButtonElement | null>
 }
 
 const MorphingDialogContext =
@@ -41,6 +47,9 @@ function useMorphingDialog() {
   return context
 }
 
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+
 export type MorphingDialogProviderProps = {
   children: React.ReactNode
   transition?: Transition
@@ -51,17 +60,42 @@ function MorphingDialogProvider({
   transition,
 }: MorphingDialogProviderProps) {
   const [isOpen, setIsOpen] = useState(false)
+  const [hasTitle, setHasTitle] = useState(false)
+  const [hasDescription, setHasDescription] = useState(false)
   const uniqueId = useId()
-  const triggerRef = useRef<HTMLDivElement>(null!)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const wasOpen = useRef(false)
+
+  // Lock page scroll while open; always released on close or unmount.
+  useEffect(() => {
+    if (!isOpen) return
+    document.body.classList.add('overflow-hidden')
+    return () => document.body.classList.remove('overflow-hidden')
+  }, [isOpen])
+
+  // Return focus to the trigger on open -> closed only (never on mount).
+  useEffect(() => {
+    if (wasOpen.current && !isOpen) {
+      triggerRef.current?.focus({ preventScroll: true })
+    }
+    wasOpen.current = isOpen
+  }, [isOpen])
 
   const contextValue = useMemo(
     () => ({
       isOpen,
       setIsOpen,
       uniqueId,
+      contentId: `morphing-dialog-content-${uniqueId}`,
+      titleId: `morphing-dialog-title-${uniqueId}`,
+      descriptionId: `morphing-dialog-description-${uniqueId}`,
+      hasTitle,
+      hasDescription,
+      setHasTitle,
+      setHasDescription,
       triggerRef,
     }),
-    [isOpen, uniqueId],
+    [isOpen, uniqueId, hasTitle, hasDescription],
   )
 
   return (
@@ -78,8 +112,8 @@ export type MorphingDialogProps = {
 
 function MorphingDialog({ children, transition }: MorphingDialogProps) {
   return (
-    <MorphingDialogProvider>
-      <MotionConfig transition={transition}>{children}</MotionConfig>
+    <MorphingDialogProvider transition={transition}>
+      {children}
     </MorphingDialogProvider>
   )
 }
@@ -88,47 +122,36 @@ export type MorphingDialogTriggerProps = {
   children: React.ReactNode
   className?: string
   style?: React.CSSProperties
-  triggerRef?: React.RefObject<HTMLDivElement>
+  'aria-label'?: string
 }
 
 function MorphingDialogTrigger({
   children,
   className,
   style,
-  triggerRef,
+  'aria-label': ariaLabel,
 }: MorphingDialogTriggerProps) {
-  const { setIsOpen, isOpen, uniqueId } = useMorphingDialog()
-
-  const handleClick = useCallback(() => {
-    setIsOpen(!isOpen)
-  }, [isOpen, setIsOpen])
-
-  const handleKeyDown = useCallback(
-    (event: React.KeyboardEvent) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault()
-        setIsOpen(!isOpen)
-      }
-    },
-    [isOpen, setIsOpen],
-  )
+  const { setIsOpen, isOpen, uniqueId, contentId, triggerRef } =
+    useMorphingDialog()
 
   return (
-    <motion.div
+    <motion.button
       ref={triggerRef}
+      type="button"
       layoutId={`dialog-${uniqueId}`}
-      className={cn('relative cursor-pointer', className)}
-      onClick={handleClick}
-      onKeyDown={handleKeyDown}
+      className={cn(
+        'relative block w-full cursor-pointer text-left',
+        className,
+      )}
+      onClick={() => setIsOpen(true)}
       style={style}
-      role="button"
       aria-haspopup="dialog"
       aria-expanded={isOpen}
-      aria-controls={`motion-ui-morphing-dialog-content-${uniqueId}`}
-      aria-label={`Open dialog ${uniqueId}`}
+      aria-controls={isOpen ? contentId : undefined}
+      aria-label={ariaLabel}
     >
       {children}
-    </motion.div>
+    </motion.button>
   )
 }
 
@@ -143,77 +166,13 @@ function MorphingDialogContent({
   className,
   style,
 }: MorphingDialogContentProps) {
-  const { setIsOpen, isOpen, uniqueId, triggerRef } = useMorphingDialog()
-  const containerRef = useRef<HTMLDivElement>(null!)
-  const [firstFocusableElement, setFirstFocusableElement] =
-    useState<HTMLElement | null>(null)
-  const [lastFocusableElement, setLastFocusableElement] =
-    useState<HTMLElement | null>(null)
-
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setIsOpen(false)
-      }
-      if (event.key === 'Tab') {
-        if (!firstFocusableElement || !lastFocusableElement) return
-
-        if (event.shiftKey) {
-          if (document.activeElement === firstFocusableElement) {
-            event.preventDefault()
-            lastFocusableElement.focus()
-          }
-        } else {
-          if (document.activeElement === lastFocusableElement) {
-            event.preventDefault()
-            firstFocusableElement.focus()
-          }
-        }
-      }
-    }
-
-    document.addEventListener('keydown', handleKeyDown)
-
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown)
-    }
-  }, [setIsOpen, firstFocusableElement, lastFocusableElement])
-
-  useEffect(() => {
-    if (isOpen) {
-      document.body.classList.add('overflow-hidden')
-      const focusableElements = containerRef.current?.querySelectorAll(
-        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
-      )
-      if (focusableElements && focusableElements.length > 0) {
-        setFirstFocusableElement(focusableElements[0] as HTMLElement)
-        setLastFocusableElement(
-          focusableElements[focusableElements.length - 1] as HTMLElement,
-        )
-        ;(focusableElements[0] as HTMLElement).focus()
-      }
-    } else {
-      document.body.classList.remove('overflow-hidden')
-      triggerRef.current?.focus()
-    }
-  }, [isOpen, triggerRef])
-
-  useClickOutside(containerRef, () => {
-    if (isOpen) {
-      setIsOpen(false)
-    }
-  })
+  const { uniqueId } = useMorphingDialog()
 
   return (
     <motion.div
-      ref={containerRef}
       layoutId={`dialog-${uniqueId}`}
       className={cn('overflow-hidden', className)}
       style={style}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby={`motion-ui-morphing-dialog-title-${uniqueId}`}
-      aria-describedby={`motion-ui-morphing-dialog-description-${uniqueId}`}
     >
       {children}
     </motion.div>
@@ -224,9 +183,95 @@ export type MorphingDialogContainerProps = {
   children: React.ReactNode
   className?: string
   style?: React.CSSProperties
+  'aria-label'?: string
 }
 
-function MorphingDialogContainer({ children }: MorphingDialogContainerProps) {
+// Mounted only while open: owns Escape, Tab trapping, initial focus and
+// click-on-backdrop for everything the container renders (content + close).
+function DialogLayer({
+  children,
+  'aria-label': ariaLabel,
+}: {
+  children: React.ReactNode
+  'aria-label'?: string
+}) {
+  const {
+    isOpen,
+    setIsOpen,
+    contentId,
+    titleId,
+    descriptionId,
+    hasTitle,
+    hasDescription,
+  } = useMorphingDialog()
+  const layerRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const layer = layerRef.current
+    if (!layer || !isOpen) return
+    const getFocusable = () =>
+      Array.from(layer.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR))
+
+    ;(getFocusable()[0] ?? layer).focus({ preventScroll: true })
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false)
+        return
+      }
+      if (event.key !== 'Tab') return
+      const focusable = getFocusable()
+      if (focusable.length === 0) {
+        event.preventDefault()
+        layer.focus({ preventScroll: true })
+        return
+      }
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      const active = document.activeElement
+      if (!layer.contains(active)) {
+        event.preventDefault()
+        first.focus()
+      } else if (event.shiftKey && (active === first || active === layer)) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [isOpen, setIsOpen])
+
+  return (
+    <div
+      ref={layerRef}
+      id={contentId}
+      tabIndex={-1}
+      role="dialog"
+      aria-modal="true"
+      aria-label={ariaLabel}
+      aria-labelledby={!ariaLabel && hasTitle ? titleId : undefined}
+      aria-describedby={hasDescription ? descriptionId : undefined}
+      className={cn(
+        'fixed inset-0 z-50 flex items-center justify-center outline-none',
+        !isOpen && 'pointer-events-none',
+      )}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) setIsOpen(false)
+      }}
+    >
+      {children}
+    </div>
+  )
+}
+
+function MorphingDialogContainer({
+  children,
+  'aria-label': ariaLabel,
+}: MorphingDialogContainerProps) {
   const { isOpen, uniqueId } = useMorphingDialog()
   const [mounted, setMounted] = useState(false)
 
@@ -248,9 +293,9 @@ function MorphingDialogContainer({ children }: MorphingDialogContainerProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           />
-          <div className="fixed inset-0 z-50 flex items-center justify-center">
+          <DialogLayer key={`layer-${uniqueId}`} aria-label={ariaLabel}>
             {children}
-          </div>
+          </DialogLayer>
         </>
       )}
     </AnimatePresence>,
@@ -269,10 +314,16 @@ function MorphingDialogTitle({
   className,
   style,
 }: MorphingDialogTitleProps) {
-  const { uniqueId } = useMorphingDialog()
+  const { uniqueId, titleId, setHasTitle } = useMorphingDialog()
+
+  useEffect(() => {
+    setHasTitle(true)
+    return () => setHasTitle(false)
+  }, [setHasTitle])
 
   return (
     <motion.div
+      id={titleId}
       layoutId={`dialog-title-container-${uniqueId}`}
       className={className}
       style={style}
@@ -324,7 +375,12 @@ function MorphingDialogDescription({
   variants,
   disableLayoutAnimation,
 }: MorphingDialogDescriptionProps) {
-  const { uniqueId } = useMorphingDialog()
+  const { uniqueId, descriptionId, setHasDescription } = useMorphingDialog()
+
+  useEffect(() => {
+    setHasDescription(true)
+    return () => setHasDescription(false)
+  }, [setHasDescription])
 
   return (
     <motion.div
@@ -339,7 +395,7 @@ function MorphingDialogDescription({
       initial="initial"
       animate="animate"
       exit="exit"
-      id={`dialog-description-${uniqueId}`}
+      id={descriptionId}
     >
       {children}
     </motion.div>
@@ -375,6 +431,7 @@ function MorphingDialogImage({
 export type MorphingDialogCloseProps = {
   children?: React.ReactNode
   className?: string
+  'aria-label'?: string
   variants?: {
     initial: Variant
     animate: Variant
@@ -386,6 +443,7 @@ function MorphingDialogClose({
   children,
   className,
   variants,
+  'aria-label': ariaLabel = 'Close dialog',
 }: MorphingDialogCloseProps) {
   const { setIsOpen, uniqueId } = useMorphingDialog()
 
@@ -397,7 +455,7 @@ function MorphingDialogClose({
     <motion.button
       onClick={handleClose}
       type="button"
-      aria-label="Close dialog"
+      aria-label={ariaLabel}
       key={`dialog-close-${uniqueId}`}
       className={cn('absolute top-6 right-6', className)}
       initial="initial"
