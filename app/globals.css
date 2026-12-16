@@ -1,7 +1,6 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 @custom-variant dark (&:is(.dark *));
-@import url('https://fonts.googleapis.com/css2?family=Antic+Slab&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap');
 
 /*
   The default border color has changed to `currentColor` in Tailwind CSS v4,
@@ -22,6 +21,15 @@
 }
 
 :root {
+  --surface: #ffffff;
+  --surface-raised: #fafafa;
+  --foreground: #09090b;
+  --muted: #52525b;
+  --border: #e4e4e7;
+  /* Cyanotype / Prussian blue: a cool, ink-like accent that stays legible on both themes. */
+  --accent: oklch(0.47 0.12 255);
+  --accent-foreground: #ffffff;
+
   --sh-class: #7aa2f7;
   --sh-sign: #89ddff;
   --sh-string: #9ece6a;
@@ -32,10 +40,48 @@
   --sh-entity: #e0af68;
 }
 
-html {
-  font-family: 'Nunito Sans', sans-serif;
+.dark {
+  --surface: #09090b;
+  --surface-raised: #18181b;
+  --foreground: #fafafa;
+  --muted: #a1a1aa;
+  --border: #27272a;
+  --accent: oklch(0.79 0.09 245);
+  --accent-foreground: #09090b;
 }
 
-.font-display {
-  font-family: 'Antic Slab', serif;
+/* Inline so utilities resolve the font vars on <body>, where next/font defines them. */
+@theme inline {
+  --font-display: var(--font-antic-slab), ui-serif, Georgia, serif;
+  --font-sans: var(--font-nunito-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+}
+
+@theme {
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.45;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.55;
+  --text-heading: 1.3125rem;
+  --text-heading--line-height: 1.25;
+  --text-title: 1.5rem;
+  --text-title--line-height: 1.2;
+  --text-display: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.01em;
+}
+
+@layer base {
+  body {
+    @apply font-sans;
+  }
 }
