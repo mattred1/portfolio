@@ -4,6 +4,14 @@ import { Header } from './header'
 import { Footer } from './footer'
 import { Providers } from './providers'
 import { GlobalUI } from '@/components/global-ui'
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  WEBSITE_URL,
+  OG_IMAGE,
+  APPLE_ICON,
+} from '@/lib/constants'
+import { personJsonLdString } from '@/lib/json-ld'
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -12,13 +20,33 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://matthewredinger.com'),
+  metadataBase: new URL(WEBSITE_URL),
   alternates: {
     canonical: '/',
   },
-  title: 'Matt Redinger',
-  description:
-    "Matthew Redinger's website, built with Next.js, React and Motion-Primitives.",
+  title: SITE_NAME,
+  description: SITE_DESCRIPTION,
+  authors: [{ name: SITE_NAME, url: WEBSITE_URL }],
+  creator: SITE_NAME,
+  openGraph: {
+    type: 'website',
+    url: WEBSITE_URL,
+    siteName: SITE_NAME,
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    locale: 'en_US',
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE],
+  },
+  icons: {
+    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+    apple: [APPLE_ICON],
+  },
 }
 
 export default function RootLayout({
@@ -29,6 +57,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`bg-white tracking-tight antialiased dark:bg-zinc-950`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: personJsonLdString }}
+        />
         <Providers>
           <GlobalUI />
           <div className="flex min-h-screen flex-col">
