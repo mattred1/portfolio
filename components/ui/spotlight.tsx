@@ -1,6 +1,12 @@
 'use client'
-import { useRef, useState, useCallback, useEffect } from 'react'
-import { motion, useSpring, useTransform, SpringOptions } from 'motion/react'
+import { useRef, useState, useEffect, useSyncExternalStore } from 'react'
+import {
+  motion,
+  useSpring,
+  useTransform,
+  useReducedMotion,
+  SpringOptions,
+} from 'motion/react'
 import { cn } from '@/lib/utils'
 
 export type SpotlightProps = {
@@ -9,14 +15,32 @@ export type SpotlightProps = {
   springOptions?: SpringOptions
 }
 
+const HOVER_QUERY = '(hover: hover) and (pointer: fine)'
+
+function subscribeToHoverCapability(onChange: () => void) {
+  const mql = window.matchMedia(HOVER_QUERY)
+  mql.addEventListener('change', onChange)
+  return () => mql.removeEventListener('change', onChange)
+}
+
+const getHoverCapability = () => window.matchMedia(HOVER_QUERY).matches
+const getServerHoverCapability = () => false
+
 export function Spotlight({
   className,
   size = 200,
   springOptions = { bounce: 0 },
 }: SpotlightProps) {
+  const canHover = useSyncExternalStore(
+    subscribeToHoverCapability,
+    getHoverCapability,
+    getServerHoverCapability,
+  )
+  const reducedMotion = useReducedMotion()
+  const active = canHover && !reducedMotion
+
   const containerRef = useRef<HTMLDivElement>(null)
   const [isHovered, setIsHovered] = useState(false)
-  const [parentElement, setParentElement] = useState<HTMLElement | null>(null)
 
   const mouseX = useSpring(0, springOptions)
   const mouseY = useSpring(0, springOptions)
@@ -25,39 +49,35 @@ export function Spotlight({
   const spotlightTop = useTransform(mouseY, (y) => `${y - size / 2}px`)
 
   useEffect(() => {
-    if (containerRef.current) {
-      const parent = containerRef.current.parentElement
-      if (parent) {
-        parent.style.position = 'relative'
-        parent.style.overflow = 'hidden'
-        setParentElement(parent)
-      }
-    }
-  }, [])
+    if (!active) return
+    const parent = containerRef.current?.parentElement
+    if (!parent) return
 
-  const handleMouseMove = useCallback(
-    (event: MouseEvent) => {
-      if (!parentElement) return
-      const { left, top } = parentElement.getBoundingClientRect()
+    // The spotlight positions itself against, and is clipped by, its parent.
+    parent.style.position = 'relative'
+    parent.style.overflow = 'hidden'
+
+    const handleMouseMove = (event: MouseEvent) => {
+      const { left, top } = parent.getBoundingClientRect()
       mouseX.set(event.clientX - left)
       mouseY.set(event.clientY - top)
-    },
-    [mouseX, mouseY, parentElement],
-  )
+    }
+    const handleMouseEnter = () => setIsHovered(true)
+    const handleMouseLeave = () => setIsHovered(false)
 
-  useEffect(() => {
-    if (!parentElement) return
-
-    parentElement.addEventListener('mousemove', handleMouseMove)
-    parentElement.addEventListener('mouseenter', () => setIsHovered(true))
-    parentElement.addEventListener('mouseleave', () => setIsHovered(false))
+    parent.addEventListener('mousemove', handleMouseMove)
+    parent.addEventListener('mouseenter', handleMouseEnter)
+    parent.addEventListener('mouseleave', handleMouseLeave)
 
     return () => {
-      parentElement.removeEventListener('mousemove', handleMouseMove)
-      parentElement.removeEventListener('mouseenter', () => setIsHovered(true))
-      parentElement.removeEventListener('mouseleave', () => setIsHovered(false))
+      parent.removeEventListener('mousemove', handleMouseMove)
+      parent.removeEventListener('mouseenter', handleMouseEnter)
+      parent.removeEventListener('mouseleave', handleMouseLeave)
+      setIsHovered(false)
     }
-  }, [parentElement, handleMouseMove])
+  }, [active, mouseX, mouseY])
+
+  if (!active) return null
 
   return (
     <motion.div
