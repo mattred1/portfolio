@@ -36,7 +36,7 @@ const eslintConfig = tseslint.config(
       'jsx-a11y/role-supports-aria-props': 'warn',
     },
   },
-  nextPlugin.flatConfig.coreWebVitals,
+  nextPlugin.configs['core-web-vitals'],
   prettier,
 )
 
