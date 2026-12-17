@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
-import { Header } from './header'
 import { Footer } from './footer'
 import { Providers } from './providers'
 import { GlobalUI } from '@/components/global-ui'
@@ -71,7 +70,6 @@ export default function RootLayout({
           <GlobalUI />
           <div className="flex min-h-screen flex-col">
             <div className="relative mx-auto w-full max-w-3xl flex-1 px-4 pt-20">
-              <Header />
               {children}
               <Footer />
             </div>

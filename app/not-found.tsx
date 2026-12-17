@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { PageHeader } from '@/components/page-header'
 import { D20 } from '@/components/not-found/d20-lazy'
 import { NOT_FOUND_COPY } from '@/components/not-found/copy'
 import { NOT_FOUND_LINKS } from '@/components/not-found/links'
@@ -7,13 +8,9 @@ export const metadata = { title: NOT_FOUND_COPY.title }
 
 export default function NotFound() {
   return (
-    <main className="mt-16">
-      <h2 className="font-display text-6xl font-bold text-black dark:text-white">
-        {NOT_FOUND_COPY.heading}
-      </h2>
-      <p className="mt-3 text-zinc-600 dark:text-zinc-400">
-        {NOT_FOUND_COPY.line}
-      </p>
+    <main>
+      <PageHeader title={NOT_FOUND_COPY.heading} />
+      <p className="text-zinc-600 dark:text-zinc-400">{NOT_FOUND_COPY.line}</p>
       <D20 />
       <nav aria-label={NOT_FOUND_COPY.navLabel} className="mt-10">
         <ul className="flex flex-wrap gap-x-6 gap-y-2">

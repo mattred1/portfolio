@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { PageHeader } from '@/components/page-header'
 import { formatDate, getPosts } from './posts'
 
 export const metadata: Metadata = {
@@ -16,7 +17,7 @@ export default async function WritingPage() {
 
   return (
     <main>
-      <h2 className="font-display mb-5 text-lg font-medium">Writing</h2>
+      <PageHeader title="Writing" />
       {posts.length === 0 ? (
         <p className="text-zinc-600 dark:text-zinc-400">No posts yet.</p>
       ) : (
