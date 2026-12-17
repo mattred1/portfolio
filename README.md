@@ -1,6 +1,6 @@
 ## About
 
-Created with Next.js 15, React 19, Tailwind CSS v4, and [Motion-Primitives](https://motion-primitives.com). Built with scalability in mind, along with fun animations.
+Created with Next.js 16, React 19, Tailwind CSS v4, and [Motion-Primitives](https://motion-primitives.com). Built with scalability in mind, along with fun animations.
 
 ## Features
 
