@@ -25,7 +25,8 @@ export function Magnetic({
   actionArea = 'self',
   springOptions = SPRING_CONFIG,
 }: MagneticProps) {
-  const [isHovered, setIsHovered] = useState(false)
+  const [hovered, setIsHovered] = useState(false)
+  const isHovered = actionArea === 'global' || hovered
   const ref = useRef<HTMLDivElement>(null)
 
   const [enabled, setEnabled] = useState(false)
@@ -97,8 +98,6 @@ export function Magnetic({
         parent.removeEventListener('mouseenter', handleParentEnter)
         parent.removeEventListener('mouseleave', handleParentLeave)
       }
-    } else if (actionArea === 'global') {
-      setIsHovered(true)
     }
   }, [actionArea])
 

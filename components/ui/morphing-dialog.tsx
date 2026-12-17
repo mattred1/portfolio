@@ -19,6 +19,7 @@ import {
 } from 'motion/react'
 import { createPortal } from 'react-dom'
 import { cn } from '@/lib/utils'
+import { useMounted } from '@/lib/use-mounted'
 import { XIcon } from 'lucide-react'
 
 export type MorphingDialogContextType = {
@@ -274,12 +275,7 @@ function MorphingDialogContainer({
   'aria-label': ariaLabel,
 }: MorphingDialogContainerProps) {
   const { isOpen, uniqueId } = useMorphingDialog()
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-    return () => setMounted(false)
-  }, [])
+  const mounted = useMounted()
 
   if (!mounted) return null
 

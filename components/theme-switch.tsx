@@ -1,9 +1,10 @@
 'use client'
 import { AnimatedBackground } from '@/components/ui/animated-background'
 import { switchTheme, THEME_TRANSITION_ATTR } from '@/lib/theme-transition'
+import { useMounted } from '@/lib/use-mounted'
 import { MonitorIcon, MoonIcon, SunIcon } from 'lucide-react'
 import { useTheme } from 'next-themes'
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 
 const THEMES_OPTIONS = [
   {
@@ -29,12 +30,8 @@ const THEME_COLORS = { light: '#ffffff', dark: '#09090b' }
 const TRANSITION_CSS = `html[${THEME_TRANSITION_ATTR}]::view-transition-old(root),html[${THEME_TRANSITION_ATTR}]::view-transition-new(root){animation:none;mix-blend-mode:normal}`
 
 export function ThemeSwitch() {
-  const [mounted, setMounted] = useState(false)
+  const mounted = useMounted()
   const { theme, resolvedTheme, setTheme } = useTheme()
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
 
   // Keep <meta name="theme-color"> in sync with the chosen (not OS) theme.
   useEffect(() => {
