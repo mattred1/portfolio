@@ -7,7 +7,6 @@ import {
   HTMLAttributes,
   MouseEvent,
   ReactElement,
-  useEffect,
   useState,
   useId,
 } from 'react'
@@ -36,7 +35,14 @@ export function AnimatedBackground({
   transition,
   enableHover = false,
 }: AnimatedBackgroundProps) {
-  const [activeId, setActiveId] = useState<string | null>(null)
+  const [activeId, setActiveId] = useState<string | null>(defaultValue ?? null)
+  // Follow later changes to defaultValue (adjusting state during render,
+  // rather than in an effect).
+  const [prevDefault, setPrevDefault] = useState(defaultValue)
+  if (defaultValue !== prevDefault) {
+    setPrevDefault(defaultValue)
+    if (defaultValue !== undefined) setActiveId(defaultValue)
+  }
   const uniqueId = useId()
 
   const handleSetActiveId = (
@@ -46,12 +52,6 @@ export function AnimatedBackground({
     setActiveId(id)
     onValueChange?.(id, event)
   }
-
-  useEffect(() => {
-    if (defaultValue !== undefined) {
-      setActiveId(defaultValue)
-    }
-  }, [defaultValue])
 
   return Children.map(children, (child, index) => {
     const id = child.props['data-id']
