@@ -2,7 +2,7 @@ import { SOCIAL_LINKS } from '@/data/contact'
 import { WORK_EXPERIENCE } from '@/data/work'
 import { SITE_NAME, WEBSITE_URL } from './constants'
 
-export const personJsonLd = {
+const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: SITE_NAME,
