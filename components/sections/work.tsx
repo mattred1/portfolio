@@ -18,7 +18,7 @@ export function Work() {
 
   return (
     <AnimatedSection>
-      <h3 className="font-display mb-5 text-xl font-bold">Work Experience</h3>
+      <h2 className="font-display mb-5 text-xl font-bold">Work Experience</h2>
       <ol className="space-y-2 sm:space-y-3">
         {WORK_EXPERIENCE.map((job, index) => {
           const isCurrent = job.end === null
@@ -64,9 +64,9 @@ export function Work() {
                 <div className="relative h-full w-full rounded-[15px] bg-white p-4 dark:bg-zinc-950">
                   <div className="flex flex-col sm:flex-row sm:justify-between sm:gap-4">
                     <div className="min-w-0">
-                      <h4 className="font-normal dark:text-zinc-100">
+                      <h3 className="font-normal dark:text-zinc-100">
                         {job.title}
-                      </h4>
+                      </h3>
                       <p>
                         <a
                           href={job.link}
