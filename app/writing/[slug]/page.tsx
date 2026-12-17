@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { PageHeader } from '@/components/page-header'
 import { notFound } from 'next/navigation'
 import { formatDate, getPost, getStaticSlugParams } from '../posts'
 
@@ -49,20 +49,15 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <main>
-      <Link
-        href="/writing"
-        className="text-sm text-zinc-500 hover:underline dark:text-zinc-400"
-      >
-        &larr; Writing
-      </Link>
-      {/* The site header already holds the page's h1, so the post title is an
-          h2 and the post body's own headings start at h3. */}
+      {/* The post title is the page's h1 (in the breadcrumb), so the post
+          body's own headings start at h2. */}
       <article>
+        <PageHeader
+          title={post.title}
+          trail={[{ href: '/writing', label: 'Writing' }]}
+        />
         <header>
-          <h2 className="font-display mt-4 text-2xl font-medium">
-            {post.title}
-          </h2>
-          <p className="mb-8 text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="-mt-6 mb-8 text-sm text-zinc-500 dark:text-zinc-400">
             <time dateTime={post.date}>{formatDate(post.date)}</time>
             {' · '}
             {post.readingMinutes} min read

@@ -65,3 +65,26 @@ test('project dialog closes with the close button', async ({ page }) => {
   await page.getByRole('button', { name: /close/i }).click()
   await expect(dialog).toBeHidden()
 })
+
+// Every page except home uses the compact breadcrumb header: the site name
+// links home and the page's own title is its only h1.
+const SUBPAGES = [
+  ['/resume', 'Resume'],
+  ['/writing', 'Writing'],
+  ['/colophon', 'Colophon'],
+  ['/this-page-does-not-exist', '404'],
+] as const
+
+for (const [path, title] of SUBPAGES) {
+  test(`${path} has a breadcrumb home and one h1 "${title}"`, async ({
+    page,
+  }) => {
+    await page.goto(path)
+    await expect(page.locator('h1')).toHaveCount(1)
+    await expect(page.locator('h1')).toHaveText(title)
+    const crumbs = page.getByRole('navigation', { name: 'Breadcrumb' })
+    await expect(
+      crumbs.getByRole('link', { name: 'Matt Redinger' }),
+    ).toHaveAttribute('href', '/')
+  })
+}

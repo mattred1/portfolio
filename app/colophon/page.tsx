@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { PageHeader } from '@/components/page-header'
 import { AnimatedMain, AnimatedSection } from '@/components/sections/animated'
 import { Swatches } from './color'
 import { LighthouseScores } from './lighthouse-scores'
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 const SOURCE_URL = 'https://github.com/mattred1/portfolio'
 
 function Heading({ children }: { children: React.ReactNode }) {
-  return <h3 className="font-display mb-5 text-xl font-bold">{children}</h3>
+  return <h2 className="font-display mb-5 text-xl font-bold">{children}</h2>
 }
 
 function DependencyGroup({
@@ -28,9 +29,9 @@ function DependencyGroup({
 }) {
   return (
     <div className="mt-4">
-      <h4 className="mb-2 text-sm font-semibold text-black dark:text-white">
+      <h3 className="mb-2 text-sm font-semibold text-black dark:text-white">
         {title} ({items.length})
-      </h4>
+      </h3>
       <ul className="columns-1 gap-8 text-sm text-zinc-600 sm:columns-2 dark:text-zinc-400">
         {items.map((d) => (
           <li key={d.name} className="flex justify-between gap-4 py-0.5">
@@ -52,7 +53,7 @@ export default function Colophon() {
   return (
     <AnimatedMain>
       <AnimatedSection>
-        <h2 className="font-display mb-3 text-3xl font-bold">Colophon</h2>
+        <PageHeader title="Colophon" />
         <p className="max-w-prose">
           <Placeholder>Placeholder: a short intro to this page.</Placeholder>
         </p>

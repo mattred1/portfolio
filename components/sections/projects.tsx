@@ -7,7 +7,7 @@ function ProjectText({ project }: { project: Project }) {
   return (
     <div className="mt-3 px-1 sm:mt-0">
       <div className="flex items-baseline justify-between gap-3">
-        <h4>
+        <h3>
           <a
             className="font-base group relative inline-block font-[450] text-zinc-900 dark:text-zinc-50"
             href={project.link}
@@ -20,7 +20,7 @@ function ProjectText({ project }: { project: Project }) {
               className="absolute bottom-0.5 left-0 block h-px w-full max-w-0 bg-current transition-[max-width] duration-200 group-hover:max-w-full group-focus-visible:max-w-full motion-reduce:transition-none"
             ></span>
           </a>
-        </h4>
+        </h3>
         <span className="text-sm text-zinc-500 tabular-nums dark:text-zinc-400">
           {project.year}
         </span>
@@ -47,7 +47,7 @@ export function Projects() {
 
   return (
     <AnimatedSection>
-      <h3 className="font-display mb-5 text-xl font-bold">Some Projects</h3>
+      <h2 className="font-display mb-5 text-xl font-bold">Some Projects</h2>
       <ul className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2">
         {PROJECTS.map((project, index) => {
           const image = (

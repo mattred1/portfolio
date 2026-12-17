@@ -9,7 +9,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
     link: 'https://www.linkedin.com/in/mredinger',
   },
   {
-    label: 'Github',
+    label: 'GitHub',
     link: 'https://github.com/mattred1',
   },
   {
@@ -21,7 +21,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
     link: 'https://www.instagram.com/drattdredinger',
   },
   {
-    label: 'BlueSky',
+    label: 'Bluesky',
     link: 'https://bsky.app/profile/mattredinger.com',
   },
 ]

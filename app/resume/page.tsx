@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { PageHeader } from '@/components/page-header'
 import { AnimatedMain, AnimatedSection } from '@/components/sections/animated'
 import { EMAIL, SOCIAL_LINKS } from '@/data/contact'
 import { WORK_EXPERIENCE } from '@/data/work'
@@ -44,7 +45,7 @@ function Job({ job }: { job: ResumeJob }) {
   return (
     <li className="flex flex-col gap-1">
       <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-        <h4 className="font-medium text-black dark:text-white">{job.title}</h4>
+        <h3 className="font-medium text-black dark:text-white">{job.title}</h3>
         <p className="resume-secondary text-zinc-500 tabular-nums dark:text-zinc-400">
           <JobDate date={job.start} /> – <JobDate date={job.end} />
         </p>
@@ -107,17 +108,11 @@ export default function ResumePage() {
   return (
     <AnimatedMain>
       <AnimatedSection>
+        <PageHeader title="Resume" actions={<PrintButton />} />
         <div
           id="resume"
           className="space-y-10 text-zinc-600 dark:text-zinc-400"
         >
-          <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
-            <h2 className="font-display text-xl font-bold text-black dark:text-white">
-              Resume
-            </h2>
-            <PrintButton />
-          </div>
-
           <div className="hidden print:block">
             <p className="font-display text-[26pt] leading-tight font-bold">
               Matt Redinger
@@ -127,12 +122,12 @@ export default function ResumePage() {
           <DevPlaceholder name="summary" />
 
           <section aria-labelledby="resume-contact" className="resume-contact">
-            <h3
+            <h2
               id="resume-contact"
               className="font-display mb-3 text-xl font-bold text-black dark:text-white"
             >
               Contact
-            </h3>
+            </h2>
             <ul className="flex flex-wrap gap-x-5 gap-y-1">
               <ContactItem label={EMAIL} href={`mailto:${EMAIL}`} />
               <ContactItem label="matthewredinger.com" href={WEBSITE} />
@@ -147,12 +142,12 @@ export default function ResumePage() {
           </section>
 
           <section aria-labelledby="resume-work">
-            <h3
+            <h2
               id="resume-work"
               className="font-display mb-5 text-xl font-bold text-black dark:text-white"
             >
               Work Experience
-            </h3>
+            </h2>
             <ol className="space-y-6">
               {jobs.map((job) => (
                 <Job key={job.id} job={job} />
