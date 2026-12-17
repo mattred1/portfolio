@@ -13,6 +13,7 @@ import {
   motion,
   AnimatePresence,
   MotionConfig,
+  MotionStyle,
   Transition,
   Variant,
 } from 'motion/react'
@@ -121,7 +122,7 @@ function MorphingDialog({ children, transition }: MorphingDialogProps) {
 export type MorphingDialogTriggerProps = {
   children: React.ReactNode
   className?: string
-  style?: React.CSSProperties
+  style?: MotionStyle
   'aria-label'?: string
 }
 
@@ -158,7 +159,7 @@ function MorphingDialogTrigger({
 export type MorphingDialogContentProps = {
   children: React.ReactNode
   className?: string
-  style?: React.CSSProperties
+  style?: MotionStyle
 }
 
 function MorphingDialogContent({
@@ -182,7 +183,7 @@ function MorphingDialogContent({
 export type MorphingDialogContainerProps = {
   children: React.ReactNode
   className?: string
-  style?: React.CSSProperties
+  style?: MotionStyle
   'aria-label'?: string
 }
 
@@ -306,7 +307,7 @@ function MorphingDialogContainer({
 export type MorphingDialogTitleProps = {
   children: React.ReactNode
   className?: string
-  style?: React.CSSProperties
+  style?: MotionStyle
 }
 
 function MorphingDialogTitle({
@@ -337,7 +338,7 @@ function MorphingDialogTitle({
 export type MorphingDialogSubtitleProps = {
   children: React.ReactNode
   className?: string
-  style?: React.CSSProperties
+  style?: MotionStyle
 }
 
 function MorphingDialogSubtitle({
@@ -406,7 +407,7 @@ export type MorphingDialogImageProps = {
   src: string
   alt: string
   className?: string
-  style?: React.CSSProperties
+  style?: MotionStyle
 }
 
 function MorphingDialogImage({
