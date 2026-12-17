@@ -15,10 +15,10 @@
   },
   "scorekeeper": {
     "width": 1492,
-    "height": 808,
+    "height": 995,
     "widths": [480, 800, 1200],
     "fallback": { "file": "scorekeeper-800.jpg", "width": 800 },
-    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoQAAkAA4BaJQBYheACucsEi5wA/vfxkSZTCNthwKGW3axlf3YPq0XSccXDMWExvbeaLp4n3ttAAA=="
+    "blurDataURL": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADwAQCdASoQAAsAA4BaJZQAA1NQOIWMq9AA/vfpx0uWRRBC34mm8xBW6C/v74GezW4HsYWP44uEwBt2GAA="
   },
   "spain": {
     "width": 1275,
