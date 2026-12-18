@@ -27,12 +27,6 @@ export type MorphingDialogContextType = {
   setIsOpen: React.Dispatch<React.SetStateAction<boolean>>
   uniqueId: string
   contentId: string
-  titleId: string
-  descriptionId: string
-  hasTitle: boolean
-  hasDescription: boolean
-  setHasTitle: (value: boolean) => void
-  setHasDescription: (value: boolean) => void
   triggerRef: React.RefObject<HTMLButtonElement | null>
 }
 
@@ -62,8 +56,6 @@ function MorphingDialogProvider({
   transition,
 }: MorphingDialogProviderProps) {
   const [isOpen, setIsOpen] = useState(false)
-  const [hasTitle, setHasTitle] = useState(false)
-  const [hasDescription, setHasDescription] = useState(false)
   const uniqueId = useId()
   const triggerRef = useRef<HTMLButtonElement>(null)
   const wasOpen = useRef(false)
@@ -89,15 +81,9 @@ function MorphingDialogProvider({
       setIsOpen,
       uniqueId,
       contentId: `morphing-dialog-content-${uniqueId}`,
-      titleId: `morphing-dialog-title-${uniqueId}`,
-      descriptionId: `morphing-dialog-description-${uniqueId}`,
-      hasTitle,
-      hasDescription,
-      setHasTitle,
-      setHasDescription,
       triggerRef,
     }),
-    [isOpen, uniqueId, hasTitle, hasDescription],
+    [isOpen, uniqueId],
   )
 
   return (
@@ -197,15 +183,7 @@ function DialogLayer({
   children: React.ReactNode
   'aria-label'?: string
 }) {
-  const {
-    isOpen,
-    setIsOpen,
-    contentId,
-    titleId,
-    descriptionId,
-    hasTitle,
-    hasDescription,
-  } = useMorphingDialog()
+  const { isOpen, setIsOpen, contentId } = useMorphingDialog()
   const layerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -255,8 +233,6 @@ function DialogLayer({
       role="dialog"
       aria-modal="true"
       aria-label={ariaLabel}
-      aria-labelledby={!ariaLabel && hasTitle ? titleId : undefined}
-      aria-describedby={hasDescription ? descriptionId : undefined}
       className={cn(
         'fixed inset-0 z-50 flex items-center justify-center outline-none',
         !isOpen && 'pointer-events-none',
@@ -297,131 +273,6 @@ function MorphingDialogContainer({
       )}
     </AnimatePresence>,
     document.body,
-  )
-}
-
-export type MorphingDialogTitleProps = {
-  children: React.ReactNode
-  className?: string
-  style?: MotionStyle
-}
-
-function MorphingDialogTitle({
-  children,
-  className,
-  style,
-}: MorphingDialogTitleProps) {
-  const { uniqueId, titleId, setHasTitle } = useMorphingDialog()
-
-  useEffect(() => {
-    setHasTitle(true)
-    return () => setHasTitle(false)
-  }, [setHasTitle])
-
-  return (
-    <motion.div
-      id={titleId}
-      layoutId={`dialog-title-container-${uniqueId}`}
-      className={className}
-      style={style}
-      layout
-    >
-      {children}
-    </motion.div>
-  )
-}
-
-export type MorphingDialogSubtitleProps = {
-  children: React.ReactNode
-  className?: string
-  style?: MotionStyle
-}
-
-function MorphingDialogSubtitle({
-  children,
-  className,
-  style,
-}: MorphingDialogSubtitleProps) {
-  const { uniqueId } = useMorphingDialog()
-
-  return (
-    <motion.div
-      layoutId={`dialog-subtitle-container-${uniqueId}`}
-      className={className}
-      style={style}
-    >
-      {children}
-    </motion.div>
-  )
-}
-
-export type MorphingDialogDescriptionProps = {
-  children: React.ReactNode
-  className?: string
-  disableLayoutAnimation?: boolean
-  variants?: {
-    initial: Variant
-    animate: Variant
-    exit: Variant
-  }
-}
-
-function MorphingDialogDescription({
-  children,
-  className,
-  variants,
-  disableLayoutAnimation,
-}: MorphingDialogDescriptionProps) {
-  const { uniqueId, descriptionId, setHasDescription } = useMorphingDialog()
-
-  useEffect(() => {
-    setHasDescription(true)
-    return () => setHasDescription(false)
-  }, [setHasDescription])
-
-  return (
-    <motion.div
-      key={`dialog-description-${uniqueId}`}
-      layoutId={
-        disableLayoutAnimation
-          ? undefined
-          : `dialog-description-content-${uniqueId}`
-      }
-      variants={variants}
-      className={className}
-      initial="initial"
-      animate="animate"
-      exit="exit"
-      id={descriptionId}
-    >
-      {children}
-    </motion.div>
-  )
-}
-
-export type MorphingDialogImageProps = {
-  src: string
-  alt: string
-  className?: string
-  style?: MotionStyle
-}
-
-function MorphingDialogImage({
-  src,
-  alt,
-  className,
-  style,
-}: MorphingDialogImageProps) {
-  const { uniqueId } = useMorphingDialog()
-
-  return (
-    <motion.img
-      src={src}
-      alt={alt}
-      className={cn(className)}
-      layoutId={`dialog-img-${uniqueId}`}
-      style={style}
-    />
   )
 }
 
@@ -471,8 +322,4 @@ export {
   MorphingDialogContainer,
   MorphingDialogContent,
   MorphingDialogClose,
-  MorphingDialogTitle,
-  MorphingDialogSubtitle,
-  MorphingDialogDescription,
-  MorphingDialogImage,
 }

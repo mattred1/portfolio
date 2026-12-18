@@ -107,7 +107,7 @@ export function formatDate(date: string): string {
  * The routes treat the sentinel as "not found" (it is never a real post and
  * never appears in the index or feed), so no placeholder content is published.
  */
-export const EMPTY_SLUG = '_none'
+const EMPTY_SLUG = '_none'
 
 export async function getStaticSlugParams(): Promise<{ slug: string }[]> {
   const posts = await getPosts()

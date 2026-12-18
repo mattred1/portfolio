@@ -11,7 +11,7 @@ Created with Next.js 16, React 19, Tailwind CSS v4, and [Motion-Primitives](http
 
 ## Development
 
-Prerequisites: Node 20 (the version used by the GitHub Pages workflow) and npm.
+Prerequisites: Node 22 (the version used by the CI and GitHub Pages workflows) and npm.
 
 ```bash
 npm install
