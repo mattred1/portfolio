@@ -6,7 +6,7 @@ import { MagneticSocialLink } from './magnetic-social-link'
 export function Contact() {
   return (
     <AnimatedSection>
-      <h3 className="font-display mb-5 text-xl font-bold">Connect with me</h3>
+      <h2 className="font-display mb-5 text-xl font-bold">Connect with me</h2>
       <p className="mb-5 text-zinc-600 dark:text-zinc-400">
         <a className="underline dark:text-zinc-300" href={`${RESUME}`}>
           {'Resume'}

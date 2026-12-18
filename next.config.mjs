@@ -2,8 +2,6 @@ import { dirname } from 'path'
 import { fileURLToPath } from 'url'
 import createMDX from '@next/mdx'
 import { PHASE_DEVELOPMENT_SERVER } from 'next/constants.js'
-import remarkFrontmatter from 'remark-frontmatter'
-import remarkMdxFrontmatter from 'remark-mdx-frontmatter'
 
 // The Keystatic editor (/keystatic) needs a server API route, which a static
 // export can't contain. Its route files use the `.keystatic.tsx|ts` extension,
@@ -34,7 +32,8 @@ const createConfig = (phase) => {
 const withMDX = createMDX({
   extension: /\.mdx?$/,
   options: {
-    remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter],
+    // Plugins by package name so the config stays serializable for Turbopack.
+    remarkPlugins: ['remark-frontmatter', 'remark-mdx-frontmatter'],
   },
 })
 

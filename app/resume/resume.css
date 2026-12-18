@@ -47,8 +47,8 @@
     color: #444 !important;
   }
 
-  #resume h3,
-  #resume h4 {
+  #resume h2,
+  #resume h3 {
     break-after: avoid;
   }
 

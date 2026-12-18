@@ -5,11 +5,9 @@ import { highlight } from 'sugar-high'
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
-    // The site header owns the page h1 and the post title is an h2, so body
-    // headings shift down one level to keep the outline sensible.
-    h1: (props: ComponentPropsWithoutRef<'h1'>) => <h3 {...props} />,
-    h2: (props: ComponentPropsWithoutRef<'h2'>) => <h3 {...props} />,
-    h3: (props: ComponentPropsWithoutRef<'h3'>) => <h4 {...props} />,
+    // The post title is the page's only h1, so a stray "# heading" in a post
+    // becomes an h2; other levels pass through unchanged.
+    h1: (props: ComponentPropsWithoutRef<'h1'>) => <h2 {...props} />,
     h4: (props: ComponentPropsWithoutRef<'h4'>) => <h5 {...props} />,
     h5: (props: ComponentPropsWithoutRef<'h5'>) => <h6 {...props} />,
     h6: (props: ComponentPropsWithoutRef<'h6'>) => <h6 {...props} />,
