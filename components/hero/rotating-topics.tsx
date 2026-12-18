@@ -5,7 +5,9 @@ import { TextLoop } from '@/components/ui/text-loop'
 
 const TOPICS = [
   'frontend web development',
-  'web design',
+  'accessibility',
+  'why your alt text is bad',
+  'making yourself replaceable (on purpose)',
   'how to be a good team leader',
   'how to stay motivated to learn new things',
   <>why you need a &quot;how to work with me&quot; document</>,
