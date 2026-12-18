@@ -26,7 +26,7 @@ Scripts:
 - `npm run format` - format the repo with Prettier (`npm run format:check` only checks)
 - `npm run build` - build the site; with `output: 'export'` this produces a static export in `out/`
 
-Writing posts: run `npm run dev`, open <http://localhost:3000/keystatic> and use the Posts collection. [Keystatic](https://keystatic.com) runs in local mode, so it reads and writes `content/*.mdx` on disk (no login, no hosted backend) and uploaded images go to `public/writing/`. Posts start as drafts (visible in dev only); untick Draft to publish, then commit and push. The editor is only registered by the dev server (see `next.config.mjs`), so it never ends up in the static export.
+Writing posts: run `npm run dev`, open <http://localhost:3000/keystatic> and use the Posts collection. [Keystatic](https://keystatic.com) runs in local mode, so it reads and writes `content/*.mdx` on disk (no login, no hosted backend) and uploaded images go under `public/writing/`. Posts start as drafts (visible in dev only); untick Draft to publish, then commit and push. The editor is only registered by the dev server (see `next.config.mjs`), so it never ends up in the static export. `next dev` listens on all network interfaces, and the editor's API can write files, so only edit on a trusted network (or start it with `npx next dev -H localhost`).
 
 Deployment: pushing to `main` runs the GitHub Pages workflow in `.github/workflows/nextjs.yml`, which runs `next build` and publishes `out/`.
 
