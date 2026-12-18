@@ -40,7 +40,7 @@ export const PRESENT_LABEL = 'Present'
 export const WORK_EXPERIENCE: WorkExperience[] = [
   {
     id: 'work1',
-    company: 'Brainrider @ Meta',
+    company: 'Brainrider on assignment at Meta',
     title: 'CMS Web Developer',
     link: 'https://www.brainrider.com',
     start: '2022-10',
